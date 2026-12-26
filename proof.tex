@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Maximum image disks in gravitational lensing},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}GRAVITATIONAL LENSING \quad / \quad SOURCE SIZE}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\area}{\mathrm{area}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\al}{\alpha}
+\newcommand{\ov}{\overline}
+{\Huge\bfseries\color{ink}Maximum image disks in gravitational lensing\par}
+\medskip
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{How large can a source be while retaining every image?}
+A single plane of $n$ point masses can generate $5n-5$ images of a point source in geometric optics [1--3]. Now give the source a finite radius and insist on that many distinct, regular images of \emph{every} point in the disk, using a single fixed lens.
+
+Let $R_n$ be the supremal such radius in units of the Einstein angle of the total mass, with no imposed shear or mass sheet. We ask for the sharp value
+\[
+ C_*=\limsup_{n\to\infty}\sqrt n\,R_n.
+\]
+We submit the following partial bounds for review:
+\[
+ \boxed{\displaystyle
+ \frac{47}{250\sqrt{11}}\le C_*\le\frac1{\sqrt2}.}
+\]
+For the lower bound, we exhibit many staggered rings of masses. For the upper bound we pass to a limiting mass measure and control the area on which the deflection can balance the image position. A total magnification argument alone gives the weaker upper constant one.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{rings.png}
+\end{center}
+The figure uses $m=512$ masses on each of $N=46$ rings and one central mass. One sector is unrolled. A unit on the horizontal axis corresponds to a change $1/m$ in log radius. The dark dots use source position $0.07\exp(0.5i)/m$. The proof covers the disk, including all angles.
+
+\page{1 \quad Images, parity and disks}
+For distinct $a_j\in\C$ and masses $b_j>0$ summing to one, set
+\[
+ r(z)=\sum_{j=1}^n\frac{b_j}{z-a_j},\qquad
+ f(z)=z-\ov{r(z)},\qquad z\ne a_j .
+\]
+The lens equation for source $u\in\C$ is $f(z)=u$. An image is regular if the real Jacobian $J(z)=1-|r'(z)|^2$ is nonzero. Its parity is the sign of $J$. The supremum in $R_n$ is over all choices of the lens and all closed disks of radius $R$ on which every source has exactly $5n-5$ distinct images, all regular. Take $n\ge2$ and use zero for an empty class. Translating the source center, lens positions and image plane by the same vector lets us take the center to be zero.
+
+\subt{Counting by the positive images}
+The rational function has degree $n$ since each pole is simple with nonzero residue. By the Khavinson--Neumann bound [1], also see [4], every source has at most $5n-5$ images. For a regular value write $P$ and $Q$ for the counts of positive and negative images. Then
+\[
+ P-Q=1-n,\qquad P\le2n-2,
+\]
+and equality in the bound on $P$ is equivalent to $P+Q=5n-5$. Indeed $f-u$ winds once on a large positively oriented circle and once on a small positively oriented circle around each pole, since its leading term there is $-b_j/\ov{(z-a_j)}$. Subtracting these inner windings gives the signed count. The map is proper on the punctured plane, since $|f|$ tends to infinity at each puncture and at infinity.
+
+\subt{From the point source to an extended object}
+Over a disk of regular values the proper local diffeomorphism gives a finite covering. It splits into sheets since a disk is simply connected. For a closed disk entirely free of critical values one may first enlarge the disk slightly by properness. Thus the requirement also gives separate images of a filled disk. There is no assumption that a telescope can resolve them.
+
+At a regular value the total unsigned magnification is
+\[
+ A(u)=\sum_{z:f(z)=u} |J(z)|^{-1}.
+\]
+Each positive image contributes at least one. The number and total area of the positive sheets will control the source radius.
+
+\page{2 \quad Two area estimates}
+\subt{A finite-$n$ benchmark}
+Every regular source has a positive image. In fact the time-delay function
+\[
+ \Phi_u(z)=\tfrac12|z-u|^2-\sum_j b_j\log|z-a_j|
+\]
+attains a minimum since it diverges at infinity and at the masses. Its real gradient represented in the complex plane is $f(z)-u$. A regular minimum has positive determinant.
+
+Consequently $A-1\ge0$ almost everywhere. Critical values have area zero by Sard's theorem, and the critical set has area zero since $J$ is real analytic and not identically zero. The area formula gives
+\[
+ \int_{|u|<T} A(u)\,\dd^2u=\area\{|f|<T\}=\pi T^2+2\pi+o(1).
+\]
+For the last equality $|f(z)|=|z|-|z|^{-1}+O(|z|^{-2})$ uniformly near infinity for each fixed lens. Outside a fixed large circle the image-plane region is thus squeezed between radial cutoffs $T+T^{-1}\pm O(T^{-2})$. Inside that circle the omitted area tends to zero by dominated convergence. Compare the large-source result [6].
+
+Thus the integrated excess is $2\pi$. On a maximal disk $A\ge2n-2$, so
+\[
+ (2n-3)R_n^2\le2 .
+\]
+In particular radii go to zero. Estimates at infinity used above need no uniformity as the lens changes.
+
+\subt{A stronger asymptotic estimate}
+Write $S_n=f_n^{-1}(\{|u|\le R\})$ for the full preimage of any admissible disk in a sequence of lenses with $n\to\infty$. Here $R$ can depend on the lens. We claim
+\[
+ \limsup\area(S_n)\le\pi.
+\]
+Since $\area(S_n)\ge(2n-2)\pi R^2$, this will prove $C_*\le1/\sqrt2$ by approaching the suprema with errors $o(n^{-1/2})$. This argument concerns the area of the highly magnified part of the sky. Other portions can still contribute to the integrated excess.
+
+\page{3 \quad Where the preimages can accumulate}
+Let $\mu_n$ be the probability measure of the lens masses. Pass to a subsequence attaining the area limsup and a further subsequence converging vaguely to a positive measure $\mu$ of mass at most one. Such a subsequence exists by weak compactness on the one-point compactification. For any finite positive measure $\nu$, let
+\[
+ T\nu(z)=\int\frac{\dd\nu(a)}{z-a}.
+\]
+It is defined almost everywhere. For a measurable set $B$ of finite area,
+\[
+ \int_B |T\nu|\,\dd^2z\le 2\sqrt{\pi\,\area(B)}\,\nu(\C).
+\]
+Indeed among sets of given area the integral of $1/|z-a|$ is largest on the disk centered at $a$.
+
+\subt{Convergence and tightness}
+On any compact disk $T\mu_n\to T\mu$ in $L^1$. Cut the kernel off continuously near $|z-a|\le\epsilon$, retaining it unchanged at distance $\ge2\epsilon$. The error in $L^1$ is at most $4\pi\epsilon$ for each measure. The cut kernel is bounded and continuous in $a$, tending to zero at infinity, so convergence for it follows by weak convergence and dominated convergence in $z$.
+
+Take $B=S_n\cap\{|z|>K\}$. Since $|T\mu_n|\ge K-R$ there, the same integral bound gives $\area(B)\le4\pi/(K-R)^2$ for $K>R$. On a fixed compact disk the limiting area from $S_n$ is bounded above by the area of
+\[
+ E=\{z:T\mu(z)=\bar z\}
+\]
+there. Indeed for each $\epsilon>0$, outside $\{|T\mu-\bar z|\le\epsilon\}$ the preimage for $R<\epsilon/2$ is contained in $\{|T\mu_n-T\mu|>\epsilon/2\}$. First pass to the limit and then decrease $\epsilon$ to zero. Sending $K$ to infinity yields $\limsup\area(S_n)\le\area(E)$.
+
+\subt{A level-set theorem}
+By Ambrosio, Ponce and Rodiac [7, Theorem 1.1], the absolutely continuous part of the distributional Laplacian of a locally integrable potential with a locally finite measure Laplacian vanishes almost everywhere on a constant-gradient set. Use
+\[
+ V(z)=\tfrac12|z|^2-\int\log\frac{|z-a|}{1+|a|}\dd\mu(a).
+\]
+The subtraction controls the far tail, the local singularity is integrable and $\nabla V=z-\ov{T\mu(z)}$ almost everywhere. Thus $\Delta V=2\,\dd^2z-2\pi\mu$ has zero density on $E$. Consequently $\area(E)\le\pi\mu(\C)\le\pi$.
+
+\page{4 \quad Direct check of the level-set estimate}
+We give a second argument for the special case of Section 3. At almost every $z_0\in E$, the set $E$ has density one and $\mu(B(z_0,s))/(\pi s^2)$ has a finite limit $d$, the absolutely continuous density. Write $\xi=z-z_0$.
+
+\subt{A first moment on a disk}
+We claim that
+\[
+ \int_{|\xi|<s}\xi\, T\mu(z_0+\xi)\,\dd^2\xi
+ =\int_{|\xi|<s}\xi\,\ov{z_0+\xi}\,\dd^2\xi+o(s^4)
+ =\pi s^4/2+o(s^4).
+\]
+The only issue is the exceptional set $B$ off $E$ inside the disk, with area $o(s^2)$. Split off the mass within $2s$ of $z_0$. Its transform has $L^1$ norm $O(s^3)$ on the disk and $o(s^3)$ on $B$ by the integral estimate of Section 3, since the near mass is $O(s^2)$.
+
+The transform of the remaining mass has the form $A_s+B_s\xi+O(s)$ uniformly on the disk. The geometric-series remainder is bounded by
+\[
+ 2s^2\int_{|a-z_0|>2s}|a-z_0|^{-3}\dd\mu(a)=O(s),
+\]
+by dyadic summation using $\mu(B(z_0,t))=O(t^2)$ for small $t$. On $E$ in the disk the affine function $A_s-\bar z_0+B_s\xi$ therefore has $L^1$ norm $O(s^3)$. Its supremum on the disk is $O(s)$ by norm equivalence on affine functions rescaled to the unit disk. Indeed dropping a relative area $o(1)$ from the unit disk changes the full $L^1$ norm by at most $o(1)$ times the supremum, which is absorbed in that equivalence. This gives $o(s^3)$ for the remaining $L^1$ error on $B$, proving the claim.
+
+\subt{Computing the same integral another way}
+The circular average of $\xi/(\xi+z_0-a)$ is one for $|\xi|>|a-z_0|$ and zero for $|\xi|<|a-z_0|$. By Fubini the left hand side in the claim is
+\[
+ \pi\int(s^2-|a-z_0|^2)_+\dd\mu(a)
+ =2\pi\int_0^s t\,\mu(B(z_0,t))\dd t
+ =\pi^2 d\,s^4/2+o(s^4).
+\]
+Hence $d=1/\pi$ almost everywhere on $E$, again giving the desired area bound.
+\page{5 \quad How to certify a whole disk}
+We will trap $2n-2$ positive images, leaving the other images to the global count. Use pairwise disjoint closed rectangular patches in smooth image-plane coordinates away from poles. The coordinate maps are diffeomorphisms on neighborhoods of the rectangles. Suppose that for every source in an open set the coordinate derivatives of $\Phi_u$ point strictly outward on each face. Precisely, the derivative in that coordinate is strictly negative on the lower face and strictly positive on the upper face.
+
+\subt{A counting lemma}
+Under these conditions, every source in that open set has exactly $5n-5$ regular images. To see this, first consider a regular value. Inside each rectangle the coordinate gradient has degree one at zero by the straight-line homotopy to the displacement from the center. The homotopy avoids zero on the faces by the strict inequalities. At a zero, a smooth coordinate change transforms the Hessian by congruence, so its determinant sign is unchanged. Each box therefore contains at least one positive image. The count in Section 1 forces exactly one positive image and no negative image inside each box, and no positive image outside.
+
+Now suppose a source in the open set has a singular image. It cannot be on a face. At that image $|r'|=1$, and every neighborhood contains points of both determinant signs by the open mapping theorem applied to the nonconstant analytic function $r'$. If the image is in a box, choose a nearby negative point still in the interior. If outside all boxes, choose a nearby positive point still outside. Its source is in the open set and its local map is invertible. By Sard's theorem, perturb the source within this local range to a regular value. The opposite parity inside, or the extra positive image outside, contradicts the regular-value count. This proves the lemma.
+
+The strict conditions on a closed source disk imply the same conditions on a neighborhood by compactness, for each fixed finite lens. Thus boundary sources are also covered.
+
+\subt{Reason for using the positive images}
+The Hessian has trace two, so the positive images are minima of the time delay. Constructing a maximum count by inserting small masses can create images on tiny scales. Here we arrange a repeated pattern of minima with a common quantitative margin. This avoids having to track every saddle as the source moves.
+
+\page{6 \quad Staggered polygons}
+Fix $m\ge3$ and $N\ge1$ integers and a spacing $L>0$. Define
+\[
+ s_i=\exp((i-N)L/m)\quad(0\le i\le N),\qquad
+ \rho_j=\sqrt{s_{j-1}s_j}\quad(1\le j\le N).
+\]
+Use one central mass $s_0^2$ and put mass $s_j^2-s_{j-1}^2$ equally on the $m$ points satisfying
+\[
+ z^m=(-1)^j\rho_j^m .
+\]
+There are $n=1+mN$ distinct masses summing to one since $s_N=1$. Adjacent rings are offset by a half sector. The mass enclosed at the grid radius $s_i$ is exactly $s_i^2$.
+
+\subt{Local coordinates and exact force}
+Around gap $i$ use $w=t+i_{\rm c}\theta$ where $i_{\rm c}=\sqrt{-1}$, and let
+\[
+ z=s_i\exp\left(\frac{w+i_{\rm c}(\pi i+2\pi k)}m\right),
+ \qquad k=0,\dots,m-1 .
+\]
+To avoid confusion, the integer $i$ is a gap index throughout this construction. The coordinate gradient of $\Phi_u$ equals $2s_i^2/m^2$ times $(\Re D,-\Im D)$, with
+\[
+ D=\frac m{2s_i^2}z\,\ov{f(z)-u}.
+\]
+For ring $j$ the mean of $z/(z-a)$ over its poles is $z^m/(z^m-(-1)^j\rho_j^m)$ by logarithmic differentiation. Hence with $p=j-i$ we obtain
+\begin{align*}
+ D &=\frac m2(\ee^{2t/m}-1)-\sum_{p=1-i}^{N-i} c_p A_p(w)
+       -\frac{m z\bar u}{2s_i^2},\\
+ c_p&=\int_{(p-1)L}^{pL}\ee^{2s/m}\dd s,\qquad
+ A_p(w)=\frac1{1-(-1)^p\ee^{(p-1/2)L-w}}-\mathbf1_{\{p\le0\}} .
+\end{align*}
+The subtracted terms and the central mass give the enclosed mass $s_i^2$. The signs in the angular component come from differentiating the real time delay with respect to $\theta$.
+
+\page{7 \quad Two local models}
+Set $q=\ee^{-L/2}$. Keep only indices $p=0,1$ when present, replace $c_p$ by $L$, the first term by $t$, and omit the source. The resulting model for an interior gap is
+\[
+ D_{\rm I}(w)=t-L\left(\frac{q\ee^{-w}}{1-q\ee^{-w}}+
+                         \frac{q\ee^w}{1+q\ee^w}\right).
+\]
+For the outer gap $i=N$ keep only the first fraction, giving $D_{\rm O}$. For the inner gap $i=0$ keep only the second fraction, giving $D_{\rm B}$. The map $w\mapsto w'=i_{\rm c}\pi-w$ satisfies
+\[
+ D_{\rm I}(w')=-D_{\rm I}(w),\qquad
+ D_{\rm B}(w')=-D_{\rm O}(w).
+\]
+It reverses both coordinates and both force components, preserving the outward sign test.
+
+\subt{Boxes}
+Each row gives a model rectangle $l\le t\le r$, $|\theta-\theta_0|\le h$. Take $L=5.4$ and $W=1.61$. The numerical inputs below are exact decimals.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Model & $l$ & $r$ & $\theta_0$ & $h$\\\midrule
+Interior & $0.43$ & $1.60$ & $0$ & $0.73$\\
+Outer & $-1.50$ & $0$ & $\pi$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the interior row and its reflection in every interior gap, the outer row at the outer edge, and its reflection at the inner edge. Repeat over $m$ sectors. These are $m[2(N-1)+2]=2n-2$ rectangles, including when $N=1$. They are disjoint since $|t|\le W<L/2$, $h<\pi/2$, and the two angular centers in any interior gap differ by $\pi$ before division by $m$. All avoid the poles.
+
+\subt{Strategy}
+We bound the outward components on each face of these rectangles by the two local formulas. An explicit uniform bound on the discarded terms then handles all gaps at once, including those adjacent to the edges. It also allows any phase of the displaced source, even though the source breaks rotational symmetry.
+
+\page{8 \quad Face inequalities without sampling}
+Use $a=q\ee^{-t}$, $b=q\ee^t$, both in $(0,1)$ on the rectangles. Write $c=\cos h$ and $\sigma=\sin h$ for the corresponding row of Section 7. The real components at angular deviation with cosine $v$ from the center are
+\begin{align*}
+ H_{\rm I}(t,v)&=t-L\left(\frac{av-a^2}{1-2av+a^2}
+                         +\frac{bv+b^2}{1+2bv+b^2}\right),\\
+ H_{\rm O}(t,v)&=t+L\,\frac{av+a^2}{1+2av+a^2}.
+\end{align*}
+The rational terms inside these expressions are increasing in $v$, since the derivatives have positive numerators $a(1-a^2)$ or $b(1-b^2)$. Hence the minimum outward components on the left and right faces are
+\[
+ \big(-H_{\rm I}(l,c),H_{\rm I}(r,1)\big),\qquad
+ \big(-H_{\rm O}(l,1),H_{\rm O}(r,c)\big).
+\]
+On the upper angular faces the outward components $-\Im D$ are
+\begin{align*}
+ K_{\rm I}(t)&=L\sigma\left(\frac b{1+2bc+b^2}
+                         -\frac a{1-2ac+a^2}\right),\\
+ K_{\rm O}(t)&= L\sigma\,\frac a{1+2ac+a^2}.
+\end{align*}
+Both fractions $x/(1\pm 2xc+x^2)$ increase in $0<x<1$. Thus the minima are $K_{\rm I}(l)$ and $K_{\rm O}(r)$, respectively. Reflection across the angular center gives the same margins on the lower angular faces.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Model & Left & Right & Either angular face\\\midrule
+Interior & $0.15321$ & $0.17712$ & $0.15138$\\
+Outer & $0.25003$ & $0.20468$ & $0.28350$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are rounded-down bounds for the displayed inputs, all greater than $0.15$. The exact force calculation needs only the common bound. The script \texttt{verify.py} checks the six expressions by ball arithmetic. The estimates concern entire faces, including the corners.
+\page{9 \quad Uniform errors and a source radius}
+Suppose $m\ge M\ge3$, $N/m\le F$ and $|u|\le C/m$. Put
+\[
+ a_*=\ee^{-L/2+W},\qquad d_*=\ee^{-3L/2+W}.
+\]
+On every box the modulus of the difference between the exact $D$ and the appropriate model is at most
+\begin{align*}
+ E_1&=\frac{W^2}M\ee^{2W/M},\\
+ E_2&=L(\ee^{2L/M}-1)\left(\frac{a_*}{1-a_*}+\frac q{1-q}\right),\\
+ E_3&=\frac{L d_*}{1-d_*}\left(\frac1{1-\ee^{-L}}+
+              \frac{\ee^{4L/M}}{1-\ee^{-L+2L/M}}\right),\\
+ E_u&=\frac C2\exp(LF+W/M)
+\end{align*}
+\emph{summed together}. Indeed the exponential remainder in the first term of Section 6 gives $E_1$. The two near weights differ from $L$ by at most $L(\ee^{2L/M}-1)$. Of the two near ratios $q\ee^{-t}$, $q\ee^t$ at least one is at most $q$, and both are at most $a_*$. This gives $E_2$.
+
+For a discarded inner index $p=-1-k$ or outer index $p=2+k$, $k\ge0$, the geometric ratio in $A_p$ is at most $d_*\ee^{-kL}$ in modulus, using the reciprocal form outside. Hence $|A_p|\le d_*\ee^{-kL}/(1-d_*)$. The inner weight is at most $L$ and the outer weight at most $L\exp((4+2k)L/M)$. Summing both infinite majorants gives $E_3$. Finally $s_i\ge\exp(-LF)$ gives $E_u$.
+
+\subt{Putting the bounds together}
+With $F=1/11$, $M=16384$ and $C=4/25$, the total is below $0.14945$. The margin in Section 8 is therefore sufficient on every face, including after a reflection. The counting lemma proves that the closed disk of radius $4/(25m)$ consists entirely of regular sources with $5mN$ images. Taking $N=\lfloor m/11\rfloor$ and $n=1+mN$ gives
+\[
+ \limsup_{n\to\infty}\sqrt n\,R_n\ge \frac4{25\sqrt{11}}.
+\]
+We do not assert a matching lower bound for every sufficiently large integer $n$.
+
+\page{10 \quad Finite examples and checks}
+The following are separate certificates for all $m\ge M$ and $1\le N\le m/11$, with the same boxes, spacing and error formulas. Each row gives a guaranteed source radius $C/m$. The last column rounds the sum of the errors upward.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$M$ & $C$ & Upper bound on total error\\\midrule
+512 & 0.07 & 0.14592\\
+1024 & 0.11 & 0.14235\\
+2048 & 0.14 & 0.14884\\
+4096 & 0.15 & 0.14801\\
+16384 & 0.16 & 0.14945\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example the $m=512$, $N=46$ lens on the front page yields $117760$ images per source throughout the stated disk. There are $47104$ positive images and $70656$ negative images.
+
+\subt{Reproducible tests}
+\begin{itemize}
+\item \texttt{verify.py} uses 160-bit Arb balls for all inequalities. It accepts rational spacing, coordinate windows and margins and checks strict comparisons. A certificate applies to infinitely many lenses. The analytic count and estimates must also be reviewed.
+\item \texttt{series.py} expands the fractions as geometric series and independently evaluates the complex force at the extremizing face points. It also checks the omitted-ring sum by series. Values agree with the ball midpoints within $10^{-39}$.
+\item \texttt{direct.py} uses all 23553 separate masses from the first example. It tests 3312 boundary components and locates 276 positive images in sampled sectors and gaps at three source phases. Their determinants exceed $0.95$ and the ring reduction agrees with direct summation within $10^{-12}$. This is a finite diagnostic.
+\item \texttt{controls.py} rejects 33 altered records, including an excessive source radius, a lowered minimum $m$, overlapping radial scales, a bad edge box and a large angular width.
+\end{itemize}
+
+\subt{What remains open}
+The limiting upper estimate controls area without imposing a particular microscopic distribution of the masses. The constructive lower bound restricts their positions to staggered regular polygons. Section 11 improves the construction. The principal open question is the sharp limsup. A complete answer needs matching constants over all lenses and along some sequence. A separate question is whether this limsup is a limit.
+
+\page{11 \quad A sharper radius from local errors}
+The preceding proof uses a single error bound for the whole rectangle. Near the angular face minimum we can do better by bounding the two discarded tails with their respective radial distances. Set
+\[
+ L=5.34,\quad M=10^6,\quad F=1/11,\quad C=0.188=47/250.
+\]
+Keep the outer row of Section 7. Change the interior row to $l=0.467$, $r=1.692$, $h=0.681$. As before reflect both rows and repeat over the sectors. All disjointness and pole exclusions still hold.
+
+For $|t|\le x<L/2$ define $a=q\ee^x$, $b=q\ee^{-x}$ with $q=\ee^{-L/2}$. An upper bound on the error including the source is
+\begin{align*}
+ B(x)={}&\frac{x^2}M\ee^{2x/M}+
+ L(\ee^{2L/M}-1)\left(\frac a{1-a}+\frac b{1-b}\right)\\
+ &+\frac{Lq^2(a+b)}{1-q^2 a}
+    \frac{\ee^{4L/M}}{1-\ee^{-L+2L/M}}+
+ \frac C2\exp(LF+x/M).
+\end{align*}
+Indeed the sum of the two nearest absolute-value majorants grows with $|t|$, by expanding as $\sum_{j\ge1}2q^j\cosh(jt)$. For the discarded pair with index $k$ in Section 9, the sum of its two geometric ratios in modulus is $2q^3\cosh(t)\ee^{-kL}\le q^2(a+b)\ee^{-kL}$. Each denominator is at least $1-q^2 a$. Applying the outer weight bound to both terms gives the third term of $B$. All bounds are even, so also valid after reflection.
+
+\subt{Twenty comparisons}
+For each of the two model rows subtract $B(|l|)$ and $B(|r|)$ from its respective radial face margins in Section 8. Divide $[l,r]$ into eight equal subintervals $[v,w]$. For each subtract $B(\max(|v|,|w|))$ from $K_{\rm I}(v)$ or $K_{\rm O}(w)$ as appropriate. The monotonicity in Section 8 proves sufficiency. All twenty differences exceed $10^{-4}$, as checked with 180-bit balls in \texttt{refine.py}. The smallest is approximately $0.000466538$.
+
+This gives $R_{1+mN}\ge47/(250m)$ whenever $m\ge10^6$ and $1\le N\le m/11$. Taking $N=\lfloor m/11\rfloor$ proves the improved lower bound on page one. A separate direct interval test of all four patch orientations, with 216 face subintervals, confirmed the signs without using face monotonicity.
+\page{12 \quad Sources and attribution}
+\begin{enumerate}
+\item D.\ Khavinson and G.\ Neumann, \href{https://arxiv.org/abs/math/0401188v2}{On the number of zeros of certain rational harmonic functions}, Theorem 1 and the application to lensing without shear. We use only the regular-source count, then exclude singular images separately.
+
+\item S.\ H.\ Rhie, \href{https://arxiv.org/abs/astro-ph/0305166v1}{n-point Gravitational Lenses with $5(n-1)$ Images}. A central perturbation of a polygonal lens realizes the maximum count. We use the polygonal arrangements as a starting point.
+
+\item R.\ Luce, O.\ S\`ete and J.\ Liesen, \href{https://arxiv.org/abs/1312.4778v4}{Sharp parameter bounds for certain maximal point lenses}, particularly Theorems 2.2 and 3.3 on the radius and mass parameters in one-ring families.
+
+\item J.\ Liesen and J.\ Zur, \href{https://arxiv.org/abs/1706.04102v2}{The maximum number of zeros of $r(z)-\bar z$ revisited}, Theorem 1.1. The rational part for our lens before the source shift has numerator and denominator degrees $n-1,n$.
+
+\item J.\ Liesen and J.\ Zur, \href{https://arxiv.org/abs/1702.07593v2}{How constant shifts affect the zeros of certain rational harmonic functions}, in particular Section 3 on motion under shifts. Their use of $r(z)-\bar z$ reverses the orientation compared with our $z-\ov{r(z)}$.
+
+\item E.\ Agol, \href{https://arxiv.org/abs/astro-ph/0303457v1}{Microlensing of large sources}, Section 6, Eq.\ (15) and the expansion for multiple lenses. We use the large-disk area calculation with the lens fixed before taking the large-source limit.
+
+\item L.\ Ambrosio, A.\ C.\ Ponce and R.\ Rodiac, \href{https://arxiv.org/abs/1810.03924v2}{Critical weak-$L^p$ differentiability of singular integrals}, Theorem 1.1, Eq.\ (1.3), for the gradient level set of a potential with a measure Laplacian. Section 4 independently checks this step in the planar case.
+\end{enumerate}
+These works provide counting, perturbation and measure-theoretic results. We have not found the sharp source-disk constant in them. The bounds in this note are proposed for independent review.
+
+\subt{Credits}
+Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST) contributed equally as proposers, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with research, derivations, checks, computation, visualization and writing. See the supporting archive for code, a selected development record and reuse terms.
+\end{document}
